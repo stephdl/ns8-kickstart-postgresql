@@ -21,8 +21,8 @@ ExecStartPre=-runagent discover-smarthost
 ExecStart=/usr/bin/podman run --conmon-pidfile %t/kickstart-app.pid \
     --cidfile %t/kickstart-app.ctr-id --cgroups=no-conmon \
     --pod-id-file %t/kickstart.pod-id --replace -d --name  kickstart-app \
-    --volume kickstart-app:/var/www/html/:Z \
-    --volume ./config:/tmp:Z \
+    --volume kickstart-app:/var/www/html/:z \
+    --volume ./config:/tmp:z \
     --env=NGINX_* \
     --env 'CONFIG_DATABASE_URI="postgresql://postgres:Nethesis,1234@127.0.0.1:5432/kickstart"' \
     ${NGINX_IMAGE}
