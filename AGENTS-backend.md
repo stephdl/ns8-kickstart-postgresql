@@ -264,12 +264,12 @@ agent.set_route({
     'instance': os.environ['MODULE_ID'],
     'url': 'http://127.0.0.1:' + os.environ['TCP_PORT'],
     'host': data['host'],
-    'http2https': data.get('http2https', True),
+    'http2https': True,
     'lets_encrypt': data.get('lets_encrypt', False),
 })
 ```
 `set_route()` already sets `lets_encrypt_check` and `lets_encrypt_cleanup` to `True`.
-Default `http2https` to `True`. Add a UI toggle only when the app must serve plain HTTP.
+Always redirect HTTP to HTTPS: no option in `configure-module`, no toggle in the UI.
 ns8-traefik drops the route on the `module-removed` event, so `destroy-module` needs no route step.
 
 Ports open to the network: `agent.add_public_service(os.environ['MODULE_ID'], ['1514/tcp'])`
@@ -365,7 +365,6 @@ volumes/myapp-data/app.db*
 > renv = json.load(sys.stdin)['environment']
 > ret = agent.tasks.run(agent_id=os.environ['AGENT_ID'], action='configure-module', data={
 >     "host": renv["TRAEFIK_HOST"],
->     "http2https": renv.get("TRAEFIK_HTTP2HTTPS", "True").lower() == "true",
 >     "lets_encrypt": False,
 >     # every other configure-module field
 > })

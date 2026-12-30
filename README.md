@@ -46,8 +46,9 @@ Let's assume that the mattermost instance is named `kickstart1`.
 
 Launch `configure-module`, by setting the following parameters:
 - `host`: a fully qualified domain name for the application
-- `http2https`: enable or disable HTTP to HTTPS redirection (true/false)
 - `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false)
+
+HTTP is always redirected to HTTPS.
 
 
 Example:
@@ -56,7 +57,6 @@ Example:
 api-cli run configure-module --agent module/kickstart1 --data - <<EOF
 {
   "host": "kickstart.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF
@@ -162,11 +162,8 @@ Test the module using the `test-module.sh` script:
 
 The tests are made using [Robot Framework](https://robotframework.org/)
 
-## UI translation
+## Translations
 
-Translated with [Weblate](https://hosted.weblate.org/projects/ns8/).
-
-To setup the translation process:
-
-- add [GitHub Weblate app](https://docs.weblate.org/en/latest/admin/continuous.html#github-setup) to your repository
-- add your repository to [hosted.weblate.org]((https://hosted.weblate.org) or ask a NethServer developer to add it to ns8 Weblate project
+The UI is translated into English, French, Italian, German, Spanish, Portuguese and Basque, in
+`ui/public/i18n/<lang>/translation.json`. Translations are made in the repository, without
+Weblate: see `AGENTS.md`. Translate the README of your module too, into `README.<lang>.md`.
