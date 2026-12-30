@@ -1,5 +1,6 @@
 {
   "name": "kickstart",
+  "upstream_name": "Nginx and PostgreSQL versions set automatically",
   "description": {
     "en": "My kickstart module"
   },
