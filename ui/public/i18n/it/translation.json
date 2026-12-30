@@ -18,13 +18,27 @@
         "app_instance": "Istanza app",
         "app_volumes": "Volume app|Volumi app",
         "installation_node": "Nodo",
-        "mount": "Percorso di mount"
+        "mount": "Percorso di mount",
+        "kickstart_webapp": "App web kickstart",
+        "not_configured": "Non configurato",
+        "open_webapp": "Apri kickstart",
+        "configure": "Configura"
     },
     "settings": {
         "save": "Salva",
         "title": "Impostazioni",
         "configure_instance": "Configura {instance}",
-        "test_field": "Campo di test"
+        "kickstart_fqdn": "Nome host di kickstart (FQDN)",
+        "lets_encrypt": "Richiedi certificato Let's Encrypt",
+        "http_to_https": "Forza HTTPS",
+        "enabled": "Abilitato",
+        "disabled": "Disabilitato",
+        "advanced": "Avanzate",
+        "configuring": "Configurazione in corso",
+        "instance_configuration": "Configura kickstart",
+        "domain_already_used_in_traefik": "Dominio già usato in Traefik",
+        "host_pattern": "Deve essere un nome di dominio completo valido",
+        "host_format": "Deve essere un nome di dominio completo valido"
     },
     "error": {
         "error": "Errore",
@@ -36,7 +50,8 @@
         "network_timeout": "Timeout di rete",
         "generic_error": "Qualcosa è andato storto",
         "401": "Autenticazione non valida",
-        "403": "Operazione non autorizzata"
+        "403": "Operazione non autorizzata",
+        "cannot_retrieve_configuration": "Impossibile recuperare la configurazione"
     },
     "action": {
         "configure-module": "Configura modulo",
