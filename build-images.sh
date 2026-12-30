@@ -18,7 +18,7 @@ reponame="kickstart"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 postgresql_image="docker.io/postgres:17.12-alpine"
-nginx_image="docker.io/nginx:1.31.10-alpine"
+nginx_image="docker.io/nginx:1.31.11-alpine"
 
 # Print the version of an image, without a variant such as -alpine
 image_version() {
