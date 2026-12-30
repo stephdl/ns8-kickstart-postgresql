@@ -46,8 +46,9 @@ Let's assume that the mattermost instance is named `kickstart1`.
 
 Launch `configure-module`, by setting the following parameters:
 - `host`: a fully qualified domain name for the application
-- `http2https`: enable or disable HTTP to HTTPS redirection (true/false)
 - `lets_encrypt`: enable or disable Let's Encrypt certificate (true/false)
+
+HTTP is always redirected to HTTPS.
 
 
 Example:
@@ -56,7 +57,6 @@ Example:
 api-cli run configure-module --agent module/kickstart1 --data - <<EOF
 {
   "host": "kickstart.domain.com",
-  "http2https": true,
   "lets_encrypt": false
 }
 EOF

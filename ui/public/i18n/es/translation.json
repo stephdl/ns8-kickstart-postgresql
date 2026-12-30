@@ -18,7 +18,6 @@
         "title": "Ajustes",
         "kickstart_fqdn": "Nombre de host de kickstart (FQDN)",
         "lets_encrypt": "Solicitar certificado Let's Encrypt",
-        "http_to_https": "Forzar HTTPS",
         "enabled": "Activado",
         "disabled": "Desactivado",
         "advanced": "Avanzado",

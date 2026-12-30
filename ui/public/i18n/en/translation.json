@@ -30,7 +30,6 @@
     "save": "Save",
     "kickstart_fqdn": "kickstart hostname (FQDN)",
     "lets_encrypt": "Request LE Certificate",
-    "http_to_https": "Force HTTPS",
     "enabled": "Enabled",
     "disabled": "Disabled",
     "advanced": "Advanced",

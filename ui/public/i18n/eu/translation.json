@@ -18,7 +18,6 @@
         "title": "Ezarpenak",
         "kickstart_fqdn": "kickstart ostalari-izena (FQDN)",
         "lets_encrypt": "Eskatu Let's Encrypt ziurtagiria",
-        "http_to_https": "HTTPS indartu",
         "enabled": "Gaituta",
         "disabled": "Desgaituta",
         "advanced": "Aurreratua",

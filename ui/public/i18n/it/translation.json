@@ -30,7 +30,6 @@
         "configure_instance": "Configura {instance}",
         "kickstart_fqdn": "Nome host di kickstart (FQDN)",
         "lets_encrypt": "Richiedi certificato Let's Encrypt",
-        "http_to_https": "Forza HTTPS",
         "enabled": "Abilitato",
         "disabled": "Disabilitato",
         "advanced": "Avanzate",
