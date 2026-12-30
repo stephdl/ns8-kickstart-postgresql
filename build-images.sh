@@ -16,7 +16,7 @@ repobase="${REPOBASE:-ghcr.io/nethserver}"
 reponame="kickstart"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
-corepack_version=0.36.0
+corepack_version=0.37.0
 postgresql_image="docker.io/postgres:17.12-alpine"
 nginx_image="docker.io/nginx:1.31.10-alpine"
 
