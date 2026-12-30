@@ -17,6 +17,22 @@ reponame="kickstart"
 # Node.js 25+ no longer ships Corepack, install it from npm
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
+postgresql_image="docker.io/postgres:17.12-alpine"
+nginx_image="docker.io/nginx:1.31.10-alpine"
+
+# Print the version of an image, without a variant such as -alpine
+image_version() {
+    local tag="${1##*:}"
+    echo "${tag%%-*}"
+}
+
+# Write the upstream version in metadata.json for the About page, put the file back on exit
+metadata_backup=$(mktemp)
+cp ui/public/metadata.json "${metadata_backup}"
+trap 'cp "${metadata_backup}" ui/public/metadata.json; rm -f "${metadata_backup}"' EXIT
+jq --arg nginx "$(image_version "${nginx_image}")" --arg postgresql "$(image_version "${postgresql_image}")" \
+    '.upstream_name = "Nginx \($nginx), PostgreSQL \($postgresql)"' \
+    "${metadata_backup}" > ui/public/metadata.json
 
 # Create a new empty container image
 container=$(buildah from scratch)
@@ -50,7 +66,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.20.1" \
-    --label="org.nethserver.images=docker.io/postgres:17.12-alpine docker.io/nginx:1.31.10-alpine" \
+    --label="org.nethserver.images=${postgresql_image} ${nginx_image}" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
